@@ -4,6 +4,7 @@ import { CurrentTime } from "@/components/CurrentTime";
 import { RightNavbar } from "@/components/RightNavbar";
 import { FooterBackground } from "@/components/FooterBackground";
 import { projectsData } from "@/data/projectsData";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ExternalLink, ArrowLeft } from "lucide-react";
@@ -127,35 +128,47 @@ export default async function ProjectPage({
 
       {/* Content Section */}
       <div className="ml-0 mr-0 md:ml-[30%] md:mr-[30%] pt-[calc(22vh+112px)] pb-16 px-4 flex flex-col z-10 relative">
-        {/* Architecture Preview Card */}
-        <div
-          className={`w-full relative mt-8 rounded-lg overflow-hidden border border-black/10 dark:border-white/[0.15] bg-gradient-to-br ${project.previewAccent} bg-zinc-50 dark:bg-[#09090b] p-5 sm:p-6 z-20`}
-        >
-          <div className="flex items-center justify-between mb-4">
-            <div className="flex items-center gap-1.5">
-              <span className="size-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
-              <span className="size-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
-              <span className="size-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
-            </div>
-            <span className="font-mono text-[10px] tracking-[0.15em] uppercase text-zinc-500 dark:text-zinc-400">
-              {project.previewTag}
-            </span>
+        {/* Landing Page Preview */}
+        {project.previewImage ? (
+          <div className="w-full aspect-video relative mt-8 rounded-lg overflow-hidden border border-black/10 dark:border-white/[0.15] shadow-sm bg-black z-20">
+            <Image
+              src={project.previewImage}
+              alt={`${project.title} landing page`}
+              fill
+              sizes="(min-width: 768px) 40vw, 100vw"
+              className="object-cover object-top"
+            />
           </div>
-          <div className="font-mono text-[12px] sm:text-[13px] leading-relaxed space-y-1 text-zinc-700 dark:text-zinc-300">
-            {project.previewLines.map((line, i) => (
-              <div
-                key={i}
-                className={
-                  i === 0
-                    ? "font-semibold text-zinc-900 dark:text-zinc-100"
-                    : "text-zinc-500 dark:text-zinc-400"
-                }
-              >
-                {line}
+        ) : (
+          <div
+            className={`w-full relative mt-8 rounded-lg overflow-hidden border border-black/10 dark:border-white/[0.15] bg-gradient-to-br ${project.previewAccent} bg-zinc-50 dark:bg-[#09090b] p-5 sm:p-6 z-20`}
+          >
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center gap-1.5">
+                <span className="size-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
+                <span className="size-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
+                <span className="size-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
               </div>
-            ))}
+              <span className="font-mono text-[10px] tracking-[0.15em] uppercase text-zinc-500 dark:text-zinc-400">
+                {project.previewTag}
+              </span>
+            </div>
+            <div className="font-mono text-[12px] sm:text-[13px] leading-relaxed space-y-1 text-zinc-700 dark:text-zinc-300">
+              {project.previewLines.map((line, i) => (
+                <div
+                  key={i}
+                  className={
+                    i === 0
+                      ? "font-semibold text-zinc-900 dark:text-zinc-100"
+                      : "text-zinc-500 dark:text-zinc-400"
+                  }
+                >
+                  {line}
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
+        )}
 
         {/* Top Dashed Divider */}
         <div className="relative mt-8">

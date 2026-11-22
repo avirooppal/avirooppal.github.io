@@ -51,6 +51,7 @@ export interface Project {
   github: string;
   live: string;
   hasPin: boolean;
+  previewImage?: string;
   previewAccent: string;
   previewTag: string;
   previewLines: string[];
@@ -127,6 +128,7 @@ export const projectsData: Project[] = [
     github: "https://github.com/avirooppal/Sanctum",
     live: "https://avirooppal.github.io/Sanctum/",
     hasPin: true,
+    previewImage: "/projects/sanctum.png",
     previewAccent: "from-emerald-500/20 via-teal-500/10 to-transparent",
     previewTag: "OLLAMA · RAG · SANDBOX",
     previewLines: [
@@ -163,6 +165,7 @@ export const projectsData: Project[] = [
     github: "https://github.com/avirooppal/Vanta-Deep-Research-API",
     live: "https://vanta-hazel.vercel.app/",
     hasPin: true,
+    previewImage: "/projects/vanta.png",
     previewAccent: "from-sky-500/20 via-indigo-500/10 to-transparent",
     previewTag: "DEEP RESEARCH · ARQ · SEARXNG",
     previewLines: [
@@ -195,6 +198,7 @@ export const projectsData: Project[] = [
     github: "https://github.com/avirooppal/NeuroSleepNet",
     live: "https://neuro-sleep-net.vercel.app/",
     hasPin: false,
+    previewImage: "/projects/neurosleepnet.png",
     previewAccent: "from-violet-500/20 via-fuchsia-500/10 to-transparent",
     previewTag: "CONTINUAL LEARNING · PYTORCH",
     previewLines: [
@@ -230,6 +234,7 @@ export const projectsData: Project[] = [
     github: "https://github.com/avirooppal/Watchnt",
     live: "",
     hasPin: false,
+    previewImage: "/projects/watchnt.png",
     previewAccent: "from-amber-500/20 via-orange-500/10 to-transparent",
     previewTag: "FASTER-WHISPER · MV3 · BYOK",
     previewLines: [

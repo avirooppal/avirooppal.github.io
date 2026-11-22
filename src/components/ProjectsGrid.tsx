@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { SiGithub } from "react-icons/si";
@@ -79,43 +80,53 @@ export const ProjectCard = ({
           className={`absolute inset-0 bg-gradient-to-br ${project.previewAccent} opacity-40 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none`}
         />
 
-        {/* Floating architectural preview window sitting at bottom */}
+        {/* Floating website landing page screenshot sitting at bottom */}
         <motion.div
-          className="absolute bottom-0 left-1/2 z-20 h-[76%] w-[86%] origin-bottom rounded-t-[10px] border border-b-0 border-black/10 bg-white p-0 shadow-[0_-8px_30px_rgba(0,0,0,0.06)] dark:border-white/[0.15] dark:bg-[#0a0a0c] dark:shadow-[0_-8px_30px_rgba(0,0,0,0.5)]"
+          className="absolute bottom-0 left-1/2 z-20 h-[78%] w-[86%] origin-bottom rounded-t-[10px] border border-b-0 border-black/10 bg-white p-0 shadow-[0_-8px_30px_rgba(0,0,0,0.06)] dark:border-white/[0.15] dark:bg-[#0a0a0c] dark:shadow-[0_-8px_30px_rgba(0,0,0,0.5)]"
           variants={{
             rest: { y: 0, x: "-50%", scale: 1 },
             hover: { y: 4, x: "-50%", scale: 0.95 },
           }}
           transition={{ duration: 0.2, ease: "easeOut" }}
         >
-          <div className="size-full overflow-hidden rounded-t-[9px] flex flex-col">
-            {/* Window Top Bar */}
-            <div className="flex items-center justify-between px-3 py-2 border-b border-black/5 dark:border-white/[0.08] bg-zinc-50/90 dark:bg-zinc-900/70">
-              <div className="flex items-center gap-1.5">
-                <span className="size-2 rounded-full bg-zinc-300 dark:bg-zinc-700" />
-                <span className="size-2 rounded-full bg-zinc-300 dark:bg-zinc-700" />
-                <span className="size-2 rounded-full bg-zinc-300 dark:bg-zinc-700" />
-              </div>
-              <span className="font-mono text-[9px] text-zinc-400 dark:text-zinc-500 truncate max-w-[70%]">
-                {project.slug}.sys
-              </span>
+          {project.previewImage ? (
+            <div className="size-full overflow-hidden rounded-t-[9px] relative">
+              <Image
+                src={project.previewImage}
+                alt={`${project.title} landing page`}
+                fill
+                sizes="(min-width: 768px) 240px, calc(100vw - 2rem)"
+                className="object-cover object-top"
+              />
             </div>
-            {/* Code / Architecture Preview */}
-            <div className="flex-1 p-3 font-mono text-[10px] leading-[1.65] text-zinc-600 dark:text-zinc-300 flex flex-col justify-center gap-0.5 overflow-hidden">
-              {project.previewLines.map((line, i) => (
-                <div
-                  key={i}
-                  className={
-                    i === 0
-                      ? "font-semibold text-zinc-900 dark:text-zinc-100 truncate"
-                      : "text-zinc-500 dark:text-zinc-400 truncate"
-                  }
-                >
-                  {line}
+          ) : (
+            <div className="size-full overflow-hidden rounded-t-[9px] flex flex-col">
+              <div className="flex items-center justify-between px-3 py-2 border-b border-black/5 dark:border-white/[0.08] bg-zinc-50/90 dark:bg-zinc-900/70">
+                <div className="flex items-center gap-1.5">
+                  <span className="size-2 rounded-full bg-zinc-300 dark:bg-zinc-700" />
+                  <span className="size-2 rounded-full bg-zinc-300 dark:bg-zinc-700" />
+                  <span className="size-2 rounded-full bg-zinc-300 dark:bg-zinc-700" />
                 </div>
-              ))}
+                <span className="font-mono text-[9px] text-zinc-400 dark:text-zinc-500 truncate max-w-[70%]">
+                  {project.slug}.sys
+                </span>
+              </div>
+              <div className="flex-1 p-3 font-mono text-[10px] leading-[1.65] text-zinc-600 dark:text-zinc-300 flex flex-col justify-center gap-0.5 overflow-hidden">
+                {project.previewLines.map((line, i) => (
+                  <div
+                    key={i}
+                    className={
+                      i === 0
+                        ? "font-semibold text-zinc-900 dark:text-zinc-100 truncate"
+                        : "text-zinc-500 dark:text-zinc-400 truncate"
+                    }
+                  >
+                    {line}
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
+          )}
         </motion.div>
       </motion.div>
 
