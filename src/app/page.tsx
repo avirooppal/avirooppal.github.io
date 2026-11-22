@@ -6,6 +6,7 @@ import { ExperienceList } from "@/components/ExperienceList";
 import { FooterBackground } from "@/components/FooterBackground";
 import { RightNavbar } from "@/components/RightNavbar";
 import { CommandMenu } from "@/components/command-menu";
+import { AnimalPlayground } from "@/components/AnimalPlayground";
 import Link from "next/link";
 import SoftPillButton from "@/components/pixel-perfect/soft-pill-button";
 import { FlipCoverButton } from "@/components/pixel-perfect/flip-cover-button";
@@ -109,6 +110,9 @@ export default function Home() {
     <div className="min-h-screen w-full bg-white dark:bg-black relative overflow-x-hidden transition-colors duration-300">
       {/* Right Side Blueprint Navigation */}
       <RightNavbar />
+
+      {/* Draggable Margin Animals & Hidden Easter Eggs */}
+      <AnimalPlayground />
 
       {/* Vertical Lines - Ultra-fine Micro Dots */}
       <div
