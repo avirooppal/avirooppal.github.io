@@ -53,6 +53,9 @@ export const metadata: Metadata = {
     creator: "@obhisaysavi",
     images: ["/header-banner.jpg"],
   },
+  other: {
+    "clave-site-verification": "f2u3frpy5yqpwjz8ezur",
+  },
 };
 
 export default function RootLayout({
